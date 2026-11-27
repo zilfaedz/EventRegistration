@@ -15,14 +15,15 @@ export function Icon({ name }) {
   )
 }
 
-export function Field({ label, error, hint, ...props }) {
+export function Field({ label, error, hint, multiline = false, ...props }) {
   const id = useId()
   const description = [hint && id + '-hint', error && id + '-error'].filter(Boolean).join(' ')
+  const Input = multiline ? 'textarea' : 'input'
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
       {hint && <span className="field-hint" id={id + '-hint'}>{hint}</span>}
-      <input id={id} aria-invalid={Boolean(error)} aria-describedby={description || undefined} {...props} />
+      <Input id={id} aria-invalid={Boolean(error)} aria-describedby={description || undefined} {...props} />
       {error && <span className="field-error" id={id + '-error'}>{error}</span>}
     </div>
   )

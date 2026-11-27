@@ -80,7 +80,7 @@ The browser suite runs in desktop and emulated phone viewports and uses an indep
 | ID | Result | Evidence |
 | --- | --- | --- |
 | L1-01 | Pass | Registered in the phone-sized browser and verified the ticket, QR and horizontal fit. |
-| L1-02 | Not run on a physical phone | Independent software decoding matched the displayed code in both browser projects. |
+| L1-02 | Pass | The project owner verified the QR with a physical phone. Independent software decoding also matched the displayed code. |
 | L1-03 | Pass | Recovered a ticket after reload with email and separately with mobile. |
 | L1-04 | Pass | Wrong code or contact had a generic response with no attendee details. |
 | L1-05 | Pass | Browser and API rejected a duplicate, including normalized email variations. Another event accepted the same email. |
@@ -96,4 +96,4 @@ Seven backend tests passed, including six integrations against PostgreSQL 17.6. 
 
 ## Progress and limitations
 
-Level 1 is implemented. Physical-phone QR decoding is still pending, so the Level 1 acceptance gate remains open. Levels 2 and 3 have not started. Staff use manual ticket entry in Level 1. Signing in again is required after a full page reload or JWT expiry. The demo uses local PostgreSQL.
+Level 1 is implemented and all Level 1 acceptance checks have passed. Level 2 implementation is underway. Staff use manual ticket entry. Signing in again is required after a full page reload or JWT expiry. The demo uses local PostgreSQL.

@@ -1,4 +1,7 @@
 spring:
+  jackson:
+    deserialization:
+      accept-float-as-int: false
   datasource:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/event_registration}
     username: ${DATABASE_USER:event_app}

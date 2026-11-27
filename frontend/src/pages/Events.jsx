@@ -28,10 +28,12 @@ function EventFacts({ event, showDate = false }) {
 function Availability({ event }) {
   const full = event.bookingStatus === 'FULL'
   const ended = event.bookingStatus === 'ENDED'
+  const queued = event.bookingStatus === 'WAITLIST_ONLY'
   return (
-    <div className={'availability ' + (full || ended ? 'availability-closed' : '')}>
+    <div className={'availability ' + (full || ended || queued ? 'availability-closed' : '')}>
       <p>{full ? <strong>Full</strong> : ended ? <strong>Ended</strong> :
         <><strong>{event.spotsLeft}</strong> of {event.capacity} spots left</>}</p>
+      {queued && <p>Spots reserved for waitlist promotion.</p>}
       {!ended && (
         <div className="seat-track" aria-hidden="true">
           <span style={{ width: 100 * event.spotsLeft / event.capacity + '%' }} />
@@ -98,6 +100,10 @@ export function EventDetails() {
               {event.bookingStatus === 'OPEN'
                 ? <Link className="button" to={'/events/' + id + '/register'}>Register</Link>
                 : <button className="button" disabled type="button">Register</button>}
+              {['FULL', 'WAITLIST_ONLY'].includes(event.bookingStatus) && (
+                <Link className="button button-secondary waitlist-button"
+                  to={'/events/' + id + '/register'}>Join waitlist</Link>
+              )}
             </div>
           </div>
         </section>
@@ -115,6 +121,8 @@ export function Register() {
   const [fields, setFields] = useState({})
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
+  const status = event.data?.bookingStatus
+  const joinWaitlist = status === 'FULL' || status === 'WAITLIST_ONLY'
 
   function update(event) {
     const { name, value } = event.target
@@ -123,24 +131,25 @@ export function Register() {
     setError(null)
   }
 
-  async function submit(event) {
-    event.preventDefault()
+  async function submit(submission) {
+    submission.preventDefault()
     if (busy) return
     setError(null)
     const validation = validateRegistration(values)
     setFields(validation)
     if (Object.keys(validation).length) {
-      event.currentTarget.elements.namedItem(Object.keys(validation)[0])?.focus()
+      submission.currentTarget.elements.namedItem(Object.keys(validation)[0])?.focus()
       return
     }
     setBusy(true)
     try {
-      const ticket = await api('/events/' + id + '/registrations', { data: values })
+      const ticket = await api('/events/' + id + '/registrations', { data: { ...values, joinWaitlist } })
       setTicket(ticket)
       navigate('/tickets/view', { replace: true })
     } catch (error) {
       setFields(error.fields || {})
       setError(error.message)
+      if (['EVENT_FULL', 'WAITLIST_ACTIVE', 'EVENT_ENDED'].includes(error.code)) event.retry()
     } finally {
       setBusy(false)
     }
@@ -150,14 +159,12 @@ export function Register() {
     <div className="narrow">
       <Link className="back-link" to={'/events/' + id}>Event details</Link>
       <div className="page-heading">
-        <h1>Register for an event</h1>
+        <h1>{joinWaitlist ? 'Join the waitlist' : 'Register for an event'}</h1>
         {event.data && <p>{event.data.title}</p>}
       </div>
       <ResourceState resource={event} label="event" />
-      {event.data && event.data.bookingStatus !== 'OPEN' && (
-        <Notice tone="warning">{event.data.bookingStatus === 'FULL' ? 'This event is full.' : 'This event has ended.'}</Notice>
-      )}
-      {event.data?.bookingStatus === 'OPEN' && (
+      {status === 'ENDED' && <Notice tone="warning">This event has ended.</Notice>}
+      {status && status !== 'ENDED' && (
         <form className="panel form" onSubmit={submit} noValidate>
           <Field label="Full name" name="fullName" autoComplete="name" maxLength={120} required
             value={values.fullName} onChange={update} error={fields.fullName} />
@@ -167,7 +174,9 @@ export function Register() {
             hint="Example: 09171234567" maxLength={30} required value={values.mobile}
             onChange={update} error={fields.mobile} />
           {error && <Notice tone="error">{error}</Notice>}
-          <button className="button" disabled={busy} type="submit">{busy ? 'Registering…' : 'Confirm registration'}</button>
+          <button className="button" disabled={busy} type="submit">
+            {busy ? 'Submitting…' : joinWaitlist ? 'Join waitlist' : 'Confirm registration'}
+          </button>
         </form>
       )}
     </div>

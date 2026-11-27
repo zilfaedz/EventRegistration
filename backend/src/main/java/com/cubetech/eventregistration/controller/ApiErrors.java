@@ -15,7 +15,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 public class ApiErrors {
     @ExceptionHandler(RequestFailure.class)
     ResponseEntity<ErrorResponse> applicationFailure(RequestFailure error) {
-        return response(error.status(), error.code(), error.getMessage(), Map.of());
+        return response(error.status(), error.code(), error.getMessage(), error.fields());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

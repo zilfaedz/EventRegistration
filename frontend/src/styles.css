@@ -77,6 +77,9 @@ h2 { @apply text-xl leading-tight font-extrabold tracking-[-.025em] sm:text-[1.6
 .button:disabled { @apply cursor-not-allowed border-[var(--line)] bg-[#e3ebe0] text-[#466356]; }
 .button-secondary { @apply border-[var(--line)] bg-white text-forest; }
 .button-secondary:hover { background: var(--mint); }
+.button-danger { @apply bg-[#862d24] text-white; }
+.button-danger:hover { background: #6b211b; }
+.button-danger:disabled { @apply bg-[#e3ebe0] text-[#466356]; }
 
 .event-list { @apply m-0 grid list-none gap-3 p-0 sm:gap-4; }
 .event-row {
@@ -116,16 +119,18 @@ h2 { @apply text-xl leading-tight font-extrabold tracking-[-.025em] sm:text-[1.6
 .panel { @apply p-5 sm:p-7; }
 .panel h2 { @apply mb-4; }
 .panel > .availability + .button { @apply mt-4 w-full; }
+.waitlist-button { @apply mt-2 w-full; }
 .form { @apply grid gap-5; }
 .form > .button { @apply w-full sm:w-fit; }
 .field { @apply grid min-w-0 gap-1.5; }
 .field label, legend { @apply text-sm font-extrabold; }
-.field input, .field select {
+.field input, .field select, .field textarea {
   @apply min-h-12 w-full rounded-lg border border-[#9aafa3] bg-white px-3 py-2 text-base text-ink;
   caret-color: var(--forest-hover);
 }
 .field select { padding-right: 1.6rem; }
-.field input[aria-invalid="true"] { @apply border-[#a0352b]; }
+.field textarea { @apply resize-y; }
+.field :is(input, textarea)[aria-invalid="true"] { @apply border-[#a0352b]; }
 .field-hint { @apply text-sm leading-snug text-[var(--muted)]; }
 .field-error { @apply text-sm leading-snug font-bold text-[#9e3027]; }
 .radio-options { @apply flex flex-wrap gap-2; }
@@ -147,6 +152,7 @@ h2 { @apply text-xl leading-tight font-extrabold tracking-[-.025em] sm:text-[1.6
 .ticket-details { @apply bg-[var(--mint)]; }
 .ticket-details h2 { @apply mt-3 mb-5 text-[1.6rem] sm:text-[2rem]; }
 .ticket-status { @apply inline-flex rounded-full bg-forest px-3 py-1 text-sm font-bold text-white; }
+.status-muted { @apply bg-[#f9eacb] text-[#664313]; }
 .ticket-facts { @apply grid gap-4; }
 .ticket-facts dt, .code-label { @apply text-sm font-bold text-[var(--muted)]; }
 .ticket-facts dd { @apply mt-0.5 font-bold; }
@@ -157,6 +163,26 @@ h2 { @apply text-xl leading-tight font-extrabold tracking-[-.025em] sm:text-[1.6
 .ticket-code-panel code { @apply max-w-full break-all text-sm font-bold text-forest sm:text-base; }
 .ticket-code-panel .button { @apply mt-2; }
 .copy-message { @apply min-h-5 text-sm text-[var(--muted)]; }
+.sub-action { @apply mt-3 max-w-xl; }
+.action-row { @apply flex flex-wrap items-center gap-2; }
+.attendee-actions { @apply my-4; }
+.check-in-counter { @apply rounded-xl bg-[var(--mint)] px-4 py-3 text-sm font-bold tabular-nums text-forest; }
+.check-in-counter strong { @apply text-lg font-extrabold; }
+
+.staff-page-top { @apply mb-8 flex flex-wrap items-center justify-between gap-3 sm:mb-10; }
+.staff-page-top .page-heading { @apply mb-0; }
+.staff-event { @apply grid justify-items-start gap-4; }
+.staff-event-top { @apply flex w-full flex-wrap items-start justify-between gap-3; }
+.staff-event h2 { @apply mb-1; }
+.staff-event-meta { @apply text-sm text-[var(--muted)] sm:text-base; }
+.event-status { @apply w-fit rounded-full bg-[var(--mint)] px-3 py-1 text-sm font-bold text-forest; }
+.event-status-draft { @apply bg-[#e8eeeb] text-[#436157]; }
+.event-status-closed { @apply bg-[#f9eacb] text-[#664313]; }
+.staff-metrics { @apply grid w-full grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6; }
+.staff-metrics div { @apply min-w-0 rounded-xl bg-[var(--mint)] px-3 py-2; }
+.staff-metrics dt { @apply text-sm font-bold text-[var(--muted)]; }
+.staff-metrics dd { @apply text-lg font-extrabold tabular-nums; }
+.time-fields { @apply grid gap-4 sm:grid-cols-2; }
 
 .search-form { @apply mb-5 grid items-end gap-2 sm:max-w-xl sm:grid-cols-[minmax(0,1fr)_auto]; }
 .search-form .button { @apply min-h-12; }

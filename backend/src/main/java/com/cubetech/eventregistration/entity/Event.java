@@ -6,6 +6,10 @@ import java.time.Instant;
 @Entity
 @Table(name = "events")
 public class Event {
+    public static final String DRAFT = "DRAFT";
+    public static final String PUBLISHED = "PUBLISHED";
+    public static final String CLOSED = "CLOSED";
+
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String title;
@@ -21,15 +25,23 @@ public class Event {
 
     public Event(String title, String description, String venue, Instant startsAt,
                  Instant endsAt, int capacity, String demoKey) {
+        edit(title, description, venue, startsAt, endsAt, capacity);
+        this.status = demoKey == null ? DRAFT : PUBLISHED;
+        this.demoKey = demoKey;
+    }
+
+    public void edit(String title, String description, String venue, Instant startsAt,
+                     Instant endsAt, int capacity) {
         this.title = title;
         this.description = description;
         this.venue = venue;
         this.startsAt = startsAt;
         this.endsAt = endsAt;
         this.capacity = capacity;
-        this.status = "PUBLISHED";
-        this.demoKey = demoKey;
     }
+
+    public void publish() { status = PUBLISHED; }
+    public void close() { status = CLOSED; }
 
     public Long getId() { return id; }
     public String getTitle() { return title; }

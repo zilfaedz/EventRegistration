@@ -3,6 +3,7 @@ import { Link, NavLink, Navigate, Outlet, Route, Routes, useLocation } from 'rea
 import { EventDetails, Events, Register } from '../pages/Events'
 import { FindTicket, Ticket } from '../pages/Tickets'
 import { Attendees, CheckIn, StaffLogin } from '../pages/Staff'
+import { EditEvent, ManageEvents, StaffDashboard } from '../pages/StaffEvents'
 import { Icon } from '../components/Controls'
 import { StaffSessionProvider, useStaff } from './StaffSession'
 import { TicketSessionProvider } from './TicketSession'
@@ -34,6 +35,8 @@ function Layout() {
             <NavLink to="/" end>Events</NavLink>
             <NavLink to="/tickets/lookup">Find my ticket</NavLink>
             <NavLink to="/staff/check-in">Staff check-in</NavLink>
+            {staff && <NavLink to="/staff/dashboard">Dashboard</NavLink>}
+            {staff && <NavLink to="/staff/events">Manage events</NavLink>}
             {staff && <button type="button" onClick={signOut}>Sign out</button>}
           </nav>
         </div>
@@ -73,6 +76,10 @@ export function App() {
             <Route path="staff/login" element={<StaffLogin />} />
             <Route element={<StaffOnly />}>
               <Route path="staff/check-in" element={<CheckIn />} />
+              <Route path="staff/dashboard" element={<StaffDashboard />} />
+              <Route path="staff/events" element={<ManageEvents />} />
+              <Route path="staff/events/new" element={<EditEvent />} />
+              <Route path="staff/events/:id/edit" element={<EditEvent />} />
               <Route path="staff/events/:id/attendees" element={<Attendees />} />
             </Route>
             <Route path="*" element={<NotFound />} />

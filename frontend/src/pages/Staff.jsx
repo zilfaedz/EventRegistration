@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { useStaff } from '../app/StaffSession'
 import { Field, Notice, ResourceState } from '../components/Controls'
 import { eventDate, eventTime, shortDate } from '../lib/manila'
+import { registrationLabels } from '../lib/statusLabels'
 import { useResource } from '../lib/useResource'
 
 export function StaffLogin() {
@@ -48,6 +49,8 @@ const outcomes = {
   ALREADY_CHECKED_IN: ['warning', 'Already checked in'],
   INVALID_TICKET: ['error', 'Invalid ticket'],
   WRONG_DAY: ['error', 'Check-in is only available on the event day'],
+  WAITLISTED: ['error', 'On waitlist — not confirmed'],
+  CANCELLED: ['error', 'Cancelled'],
 }
 
 export function CheckIn() {
@@ -58,7 +61,35 @@ export function CheckIn() {
   const [result, setResult] = useState(null)
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
+  const [counter, setCounter] = useState(null)
+  const [counterRevision, setCounterRevision] = useState(0)
   const input = useRef(null)
+
+  useEffect(() => {
+    if (!selected) return undefined
+    const controller = new AbortController()
+    let pending = false
+    async function refresh() {
+      if (pending || document.hidden) return
+      pending = true
+      try {
+        const stats = await staffRequest('/staff/events/' + selected + '/check-in-stats', { signal: controller.signal })
+        if (!controller.signal.aborted) setCounter({ selected, stats })
+      } catch (error) {
+        if (!controller.signal.aborted) setCounter({ selected, error: error.message })
+      } finally {
+        pending = false
+      }
+    }
+    refresh()
+    const timer = window.setInterval(refresh, 8000)
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      controller.abort()
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', refresh)
+    }
+  }, [selected, staffRequest, counterRevision])
 
   async function submit(event) {
     event.preventDefault()
@@ -69,6 +100,10 @@ export function CheckIn() {
     try {
       const result = await staffRequest('/staff/events/' + selected + '/check-ins', { data: { code } })
       setResult(result)
+      if (result.stats) {
+        setCounter({ selected, stats: result.stats })
+        setCounterRevision((value) => value + 1)
+      }
       setCode('')
     } catch (error) {
       setError(error.message)
@@ -79,6 +114,7 @@ export function CheckIn() {
   }
 
   const outcome = outcomes[result?.outcome]
+  const currentCounter = counter?.selected === selected ? counter : null
   return (
     <div className="narrow">
       <div className="page-heading"><h1>Check in attendees</h1><p>Choose the event and enter the code on the ticket.</p></div>
@@ -100,6 +136,13 @@ export function CheckIn() {
               </option>)}
             </select>
           </div>
+          {selected && (
+            <div className="check-in-counter" role="status" aria-label="Live check-in count">
+              {currentCounter?.stats
+                ? <><strong>{currentCounter.stats.checkedIn} / {currentCounter.stats.registered}</strong> checked in</>
+                : currentCounter?.error ? 'Check-in count unavailable.' : 'Loading check-in count…'}
+            </div>
+          )}
           <Field label="Ticket code" value={code} required maxLength={80} autoCapitalize="characters"
             spellCheck={false} autoComplete="off" ref={input} onChange={(event) => setCode(event.target.value)} />
           <button className="button" disabled={!selected || busy} type="submit">
@@ -124,13 +167,52 @@ export function Attendees() {
   const [input, setInput] = useState('')
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(0)
+  const [pendingAction, setPendingAction] = useState(null)
+  const [message, setMessage] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const confirmation = useRef(null)
   const resource = useResource('/staff/events/' + id + '/attendees?' +
     new URLSearchParams({ q: query, page: String(page) }), staffRequest)
   const data = resource.data
+
+  useEffect(() => { if (pendingAction) confirmation.current?.focus() }, [pendingAction])
+
+  async function perform(action, row) {
+    if (busy) return
+    setMessage(null)
+    setBusy(true)
+    try {
+      const base = '/staff/events/' + id
+      if (action === 'export') {
+        const blob = await staffRequest(base + '/attendees.csv', { as: 'blob' })
+        downloadCsv(blob, 'event-' + id + '-attendees.csv')
+        return
+      }
+      const path = action === 'promote' ? '/waitlist/promote-next' : '/registrations/' + row.id + '/' + action
+      const response = await staffRequest(base + path, { method: 'POST' })
+      const success = action === 'promote' ? response.fullName + ' was promoted.'
+        : action === 'cancel' ? row.fullName + '’s registration was cancelled.'
+        : 'Check-in undone by ' + response.undoneBy.name + ' at ' + eventTime(response.undoneAt) + '.'
+      setPendingAction(null)
+      setMessage(['success', success])
+      resource.retry()
+    } catch (error) {
+      setMessage(['error', error.message])
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  function startAction(action, row) {
+    setMessage(null)
+    setPendingAction({ action, row })
+  }
+
   return (
     <>
       <Link className="back-link" to="/staff/check-in">Back to check-in</Link>
       <div className="page-heading"><h1>Attendees</h1>{data && <p>{data.event.title}</p>}</div>
+      {message && <Notice tone={message[0]}>{message[1]}</Notice>}
       <form className="search-form" onSubmit={(event) => {
         event.preventDefault()
         setPage(0)
@@ -145,20 +227,57 @@ export function Attendees() {
         <dl className="event-totals">
           <div><dt>Registered</dt><dd>{data.registered} / {data.capacity}</dd></div>
           <div><dt>Checked in</dt><dd>{data.checkedIn} / {data.registered}</dd></div>
+          <div><dt>Confirmed</dt><dd>{data.confirmed}</dd></div>
+          <div><dt>Waitlisted</dt><dd>{data.waitlisted}</dd></div>
+          <div><dt>Cancelled</dt><dd>{data.cancelled}</dd></div>
         </dl>
+        <div className="action-row attendee-actions">
+          <button className="button button-secondary" type="button" disabled={busy}
+            onClick={() => perform('export')}>Export CSV</button>
+          {data.waitlisted > 0 && (
+            <button className="button" type="button" disabled={!data.canPromote || busy}
+              onClick={() => perform('promote')}>Promote next attendee</button>
+          )}
+        </div>
+        {pendingAction && <div className="attendee-actions">
+          <Notice tone="warning">
+            <p>{pendingAction.action === 'cancel' ? 'Cancel registration for ' : 'Undo check-in for '}
+              {pendingAction.row.fullName}?</p>
+            <div className="action-row">
+              <button ref={confirmation} className="button button-danger" type="button" disabled={busy}
+                onClick={() => perform(pendingAction.action, pendingAction.row)}>
+                {pendingAction.action === 'cancel' ? 'Confirm cancellation' : 'Confirm undo'}
+              </button>
+              <button className="button button-secondary" type="button" disabled={busy}
+                onClick={() => setPendingAction(null)}>Keep current status</button>
+            </div>
+          </Notice>
+        </div>}
         {data.attendees.length === 0 && <Notice>{query ? 'No attendees match your search.' : 'No one has registered yet.'}</Notice>}
         {data.attendees.length > 0 && (
           <div className="table-scroll" tabIndex={0} role="region" aria-label="Attendee list">
             <table>
               <thead><tr>
-                {['Name', 'Email', 'Mobile', 'Ticket code', 'Registered at', 'Status'].map((label) => <th scope="col" key={label}>{label}</th>)}
+                {['Name', 'Actions', 'Status', 'Email', 'Mobile', 'Ticket code', 'Registered at'].map((label) => <th scope="col" key={label}>{label}</th>)}
               </tr></thead>
               <tbody>{data.attendees.map((row) => (
                 <tr key={row.ticketCode}>
-                  <th scope="row">{row.fullName}</th><td>{row.email}</td><td>{row.mobile}</td>
+                  <th scope="row">{row.fullName}</th>
+                  <td>{row.status === 'CHECKED_IN' ? (
+                    <button className="button button-secondary" type="button" disabled={busy}
+                      aria-label={'Undo check-in for ' + row.fullName} onClick={() => startAction('undo-check-in', row)}>
+                      Undo check-in
+                    </button>
+                  ) : row.status !== 'CANCELLED' ? (
+                    <button className="button button-secondary" type="button" disabled={busy}
+                      aria-label={'Cancel registration for ' + row.fullName} onClick={() => startAction('cancel', row)}>
+                      Cancel
+                    </button>
+                  ) : '—'}</td>
+                  <td>{registrationLabels[row.status]}</td>
+                  <td>{row.email}</td><td>{row.mobile}</td>
                   <td><code>{row.ticketCode}</code></td>
                   <td>{eventDate(row.registeredAt)}<br />{eventTime(row.registeredAt)}</td>
-                  <td>{row.status === 'CHECKED_IN' ? 'Checked in' : 'Confirmed'}</td>
                 </tr>
               ))}</tbody>
             </table>
@@ -174,4 +293,15 @@ export function Attendees() {
       </>}
     </>
   )
+}
+
+function downloadCsv(blob, filename) {
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  document.body.append(link)
+  link.click()
+  link.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

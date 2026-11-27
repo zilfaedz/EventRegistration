@@ -11,6 +11,8 @@ import org.springframework.data.repository.query.Param;
 public interface EventRepository extends JpaRepository<Event, Long> {
     List<Event> findByStatusAndEndsAtAfterOrderByStartsAtAsc(String status, Instant time);
     List<Event> findAllByOrderByStartsAtDesc();
+    List<Event> findByStatusNotAndEndsAtAfterOrderByStartsAtAsc(String status, Instant time);
+    List<Event> findByStatusNotOrderByStartsAtDesc(String status);
     Optional<Event> findByDemoKey(String demoKey);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)

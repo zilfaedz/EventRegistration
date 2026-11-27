@@ -36,7 +36,7 @@ public class SecurityConfig {
     CorsConfigurationSource corsConfigurationSource(@Value("${app.frontend-origin}") List<String> origins) {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowedOrigins(origins.stream().map(String::strip).toList());
-        config.setAllowedMethods(List.of("GET", "POST", "OPTIONS"));
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         var source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/api/**", config);
@@ -52,7 +52,7 @@ public class SecurityConfig {
             .sessionManagement(sessions -> sessions.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.GET, "/api/events", "/api/events/*").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/events/*/registrations", "/api/tickets/lookup",
+                .requestMatchers(HttpMethod.POST, "/api/events/*/registrations", "/api/tickets/lookup", "/api/tickets/cancel",
                     "/api/staff/auth/login").permitAll()
                 .requestMatchers("/api/staff/**").hasRole("STAFF")
                 .anyRequest().denyAll())

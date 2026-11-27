@@ -5,6 +5,7 @@ import { useTicket } from '../app/TicketSession'
 import { Field, Notice } from '../components/Controls'
 import { api } from '../lib/api'
 import { eventDate, timeRange } from '../lib/manila'
+import { registrationLabels } from '../lib/statusLabels'
 
 export function FindTicket() {
   const [code, setCode] = useState('')
@@ -64,9 +65,12 @@ export function FindTicket() {
 }
 
 export function Ticket() {
-  const { ticket } = useTicket()
+  const { ticket, setTicket } = useTicket()
   const [copyMessage, setCopyMessage] = useState('')
   if (!ticket) return <Navigate to="/tickets/lookup" replace />
+  const waitlisted = ticket.status === 'WAITLISTED'
+  const cancelled = ticket.status === 'CANCELLED'
+  const hasQr = ticket.status === 'CONFIRMED' || ticket.status === 'CHECKED_IN'
 
   async function copy() {
     try {
@@ -80,29 +84,78 @@ export function Ticket() {
   return (
     <div className="ticket-page">
       <div className="page-heading">
-        <h1>Your ticket</h1>
-        <p>Show your ticket code at the door. Save it to find this ticket again.</p>
+        <h1>{waitlisted ? 'Your waitlist entry' : cancelled ? 'Registration cancelled' : 'Your ticket'}</h1>
+        <p>{waitlisted ? 'Save this code to check your waitlist position or find your ticket after promotion.'
+          : cancelled ? 'This code can no longer be used for check-in.'
+          : 'Show your ticket code at the door. Save it to find this ticket again.'}</p>
       </div>
       <article className="ticket-panel" aria-label="Event ticket">
         <div className="ticket-details">
-          <span className="ticket-status">{ticket.status === 'CHECKED_IN' ? 'Checked in' : 'Confirmed'}</span>
+          <span className={'ticket-status ' + (hasQr ? '' : 'status-muted')}>{registrationLabels[ticket.status]}</span>
           <h2>{ticket.eventTitle}</h2>
           <dl className="ticket-facts">
+            {waitlisted && <div><dt>Waitlist position</dt><dd>#{ticket.waitlistPosition}</dd></div>}
             <div><dt>Attendee</dt><dd>{ticket.fullName}</dd></div>
             <div><dt>Date and time</dt><dd>{eventDate(ticket.startsAt)}<br />{timeRange(ticket.startsAt, ticket.endsAt)}</dd></div>
             <div><dt>Venue</dt><dd>{ticket.venue}</dd></div>
           </dl>
         </div>
         <div className="ticket-code-panel">
-          <QRCodeCanvas value={ticket.code} size={228} marginSize={4} level="M"
-            role="img" aria-label="Ticket QR code" />
+          {hasQr && <QRCodeCanvas value={ticket.code} size={228} marginSize={4} level="M"
+            role="img" aria-label="Ticket QR code" />}
           <div className="code-label">Ticket code</div>
           <code data-testid="ticket-code">{ticket.code}</code>
           <button className="button button-secondary" type="button" onClick={copy}>Copy code</button>
           <div role="status" className="copy-message">{copyMessage}</div>
         </div>
       </article>
-      <Link className="back-link" to="/tickets/lookup">Find another ticket</Link>
+      <Link className="back-link" to="/tickets/lookup">{waitlisted ? 'Check waitlist position' : 'Find another ticket'}</Link>
+      {(ticket.status === 'CONFIRMED' || waitlisted) && (
+        <TicketCancellation key={ticket.code} code={ticket.code} onCancel={setTicket} />
+      )}
+    </div>
+  )
+}
+
+function TicketCancellation({ code, onCancel }) {
+  const [show, setShow] = useState(false)
+  const [email, setEmail] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  async function cancel(event) {
+    event.preventDefault()
+    if (busy) return
+    setBusy(true)
+    setError('')
+    try {
+      onCancel(await api('/tickets/cancel', { data: { code, email } }))
+    } catch (error) {
+      setError(error.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="sub-action">
+      {!show ? <button className="button button-secondary" type="button" onClick={() => setShow(true)}>
+        Cancel registration
+      </button> : (
+        <form className="panel form" onSubmit={cancel}>
+          <Field label="Registration email" type="email" value={email} maxLength={254} required
+            hint="Enter the email you registered with to confirm cancellation."
+            onChange={(event) => setEmail(event.target.value)} />
+          {error && <Notice tone="error">{error}</Notice>}
+          <div className="action-row">
+            <button className="button button-danger" type="submit" disabled={busy}>
+              {busy ? 'Cancelling…' : 'Confirm cancellation'}
+            </button>
+            <button className="button button-secondary" type="button" disabled={busy}
+              onClick={() => { setShow(false); setError(''); setEmail('') }}>Keep registration</button>
+          </div>
+        </form>
+      )}
     </div>
   )
 }

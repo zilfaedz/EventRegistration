@@ -30,4 +30,9 @@ public class PublicController {
     ResponseEntity<Ticket> lookup(@Valid @RequestBody TicketLookup request) {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(events.lookup(request));
     }
+
+    @PostMapping("/tickets/cancel")
+    ResponseEntity<Ticket> cancel(@Valid @RequestBody TicketCancellation request) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(events.cancelOwn(request));
+    }
 }
