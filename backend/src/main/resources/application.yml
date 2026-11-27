@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/event_registration}
+    username: ${DATABASE_USER:event_app}
+    password: ${DATABASE_PASSWORD:}
+    hikari:
+      connection-init-sql: SET TIME ZONE 'Asia/Manila'
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+logging:
+  level:
+    org.springframework.web: INFO
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${PORT:8080}
+app:
+  frontend-origin: ${APP_FRONTEND_ORIGIN:http://localhost:5173,http://127.0.0.1:5173}
+  jwt-secret: ${JWT_SECRET}
+  demo:
+    enabled: ${DEMO_SEED_ENABLED:false}
+    date: ${DEMO_EVENT_DATE:}
+    username: ${DEMO_STAFF_USERNAME:demo-staff}
+    password: ${DEMO_STAFF_PASSWORD:}

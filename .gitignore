@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.local/
+node_modules/
+dist/
+target/
+playwright-report/
+test-results/
+.impeccable/config.local.json
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.taste-skill/

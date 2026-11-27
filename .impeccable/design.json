@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T11:54:04.900Z",
+  "title": "Design System: Event Registration",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Forest",
+        "tonalRamp": [
+          "oklch(15% 0.0149 167.9)",
+          "oklch(26% 0.0272 167.9)",
+          "oklch(38% 0.0396 167.9)",
+          "oklch(49% 0.0495 167.9)",
+          "oklch(61% 0.0495 167.9)",
+          "oklch(73% 0.0421 167.9)",
+          "oklch(84% 0.0307 167.9)",
+          "oklch(95% 0.0119 167.9)"
+        ]
+      },
+      "forest-hover": {
+        "role": "primary",
+        "displayName": "Forest Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0202 167.7)",
+          "oklch(26% 0.0370 167.7)",
+          "oklch(38% 0.0538 167.7)",
+          "oklch(49% 0.0673 167.7)",
+          "oklch(61% 0.0673 167.7)",
+          "oklch(73% 0.0572 167.7)",
+          "oklch(84% 0.0417 167.7)",
+          "oklch(95% 0.0161 167.7)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus Green",
+        "tonalRamp": [
+          "oklch(15% 0.0222 176.1)",
+          "oklch(26% 0.0407 176.1)",
+          "oklch(38% 0.0591 176.1)",
+          "oklch(49% 0.0739 176.1)",
+          "oklch(61% 0.0739 176.1)",
+          "oklch(73% 0.0628 176.1)",
+          "oklch(84% 0.0458 176.1)",
+          "oklch(95% 0.0177 176.1)"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Mint",
+        "tonalRamp": [
+          "oklch(15% 0.0061 138.4)",
+          "oklch(26% 0.0112 138.4)",
+          "oklch(38% 0.0162 138.4)",
+          "oklch(49% 0.0203 138.4)",
+          "oklch(61% 0.0203 138.4)",
+          "oklch(73% 0.0172 138.4)",
+          "oklch(84% 0.0126 138.4)",
+          "oklch(95% 0.0049 138.4)"
+        ]
+      },
+      "availability-open": {
+        "role": "secondary",
+        "displayName": "Open Green",
+        "tonalRamp": [
+          "oklch(15% 0.0056 130.2)",
+          "oklch(26% 0.0103 130.2)",
+          "oklch(38% 0.0150 130.2)",
+          "oklch(49% 0.0187 130.2)",
+          "oklch(61% 0.0187 130.2)",
+          "oklch(73% 0.0159 130.2)",
+          "oklch(84% 0.0116 130.2)",
+          "oklch(95% 0.0045 130.2)"
+        ]
+      },
+      "availability-closed": {
+        "role": "tertiary",
+        "displayName": "Closed Amber",
+        "tonalRamp": [
+          "oklch(15% 0.0131 85.2)",
+          "oklch(26% 0.0241 85.2)",
+          "oklch(38% 0.0350 85.2)",
+          "oklch(49% 0.0438 85.2)",
+          "oklch(61% 0.0438 85.2)",
+          "oklch(73% 0.0372 85.2)",
+          "oklch(84% 0.0271 85.2)",
+          "oklch(95% 0.0105 85.2)"
+        ]
+      },
+      "availability-closed-text": {
+        "role": "tertiary",
+        "displayName": "Amber Text",
+        "tonalRamp": [
+          "oklch(15% 0.0235 70.4)",
+          "oklch(26% 0.0430 70.4)",
+          "oklch(38% 0.0625 70.4)",
+          "oklch(49% 0.0782 70.4)",
+          "oklch(61% 0.0782 70.4)",
+          "oklch(73% 0.0664 70.4)",
+          "oklch(84% 0.0485 70.4)",
+          "oklch(95% 0.0188 70.4)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0028 119.6)",
+          "oklch(26% 0.0052 119.6)",
+          "oklch(38% 0.0076 119.6)",
+          "oklch(49% 0.0095 119.6)",
+          "oklch(61% 0.0095 119.6)",
+          "oklch(73% 0.0081 119.6)",
+          "oklch(84% 0.0059 119.6)",
+          "oklch(95% 0.0023 119.6)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(26% 0.0000 0.0)",
+          "oklch(38% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(73% 0.0000 0.0)",
+          "oklch(84% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0096 168.6)",
+          "oklch(26% 0.0177 168.6)",
+          "oklch(38% 0.0257 168.6)",
+          "oklch(49% 0.0321 168.6)",
+          "oklch(61% 0.0321 168.6)",
+          "oklch(73% 0.0273 168.6)",
+          "oklch(84% 0.0199 168.6)",
+          "oklch(95% 0.0077 168.6)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Green",
+        "tonalRamp": [
+          "oklch(15% 0.0117 171.8)",
+          "oklch(26% 0.0214 171.8)",
+          "oklch(38% 0.0312 171.8)",
+          "oklch(49% 0.0390 171.8)",
+          "oklch(61% 0.0390 171.8)",
+          "oklch(73% 0.0331 171.8)",
+          "oklch(84% 0.0242 171.8)",
+          "oklch(95% 0.0094 171.8)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Sage Line",
+        "tonalRamp": [
+          "oklch(15% 0.0065 147.6)",
+          "oklch(26% 0.0118 147.6)",
+          "oklch(38% 0.0172 147.6)",
+          "oklch(49% 0.0215 147.6)",
+          "oklch(61% 0.0215 147.6)",
+          "oklch(73% 0.0183 147.6)",
+          "oklch(84% 0.0133 147.6)",
+          "oklch(95% 0.0052 147.6)"
+        ]
+      },
+      "field-line": {
+        "role": "neutral",
+        "displayName": "Field Line",
+        "tonalRamp": [
+          "oklch(15% 0.0087 160.6)",
+          "oklch(26% 0.0159 160.6)",
+          "oklch(38% 0.0231 160.6)",
+          "oklch(49% 0.0289 160.6)",
+          "oklch(61% 0.0289 160.6)",
+          "oklch(73% 0.0246 160.6)",
+          "oklch(84% 0.0179 160.6)",
+          "oklch(95% 0.0069 160.6)"
+        ]
+      },
+      "field-error": {
+        "role": "tertiary",
+        "displayName": "Field Error",
+        "tonalRamp": [
+          "oklch(15% 0.0441 28.6)",
+          "oklch(26% 0.0809 28.6)",
+          "oklch(38% 0.1177 28.6)",
+          "oklch(49% 0.1471 28.6)",
+          "oklch(61% 0.1471 28.6)",
+          "oklch(73% 0.1251 28.6)",
+          "oklch(84% 0.0912 28.6)",
+          "oklch(95% 0.0353 28.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Fluid page title."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section and directory event titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default copy and text input."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navigation, status chips, and metadata labels."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Buttons and bold field labels."
+      },
+      "date-day": {
+        "displayName": "Calendar day",
+        "purpose": "Large tabular day numeral in the date block."
+      },
+      "ticket-code": {
+        "displayName": "Ticket code",
+        "purpose": "Monospace code that can break across lines."
+      }
+    },
+    "shadows": [
+      {
+        "name": "nav-underline",
+        "value": "inset 0 -2px #b7dc9c",
+        "purpose": "Draws the underline on current or hovered navigation links."
+      }
+    ],
+    "motion": [
+      {
+        "name": "button-transition",
+        "value": "160ms ease-out",
+        "purpose": "Transitions button fill and movement, with transitions removed for reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "event-row",
+        "value": "860px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled action for committing a registration or check-in.",
+      "html": "<button type=\"button\" class=\"ds-action\">Confirm registration</button>",
+      "css": ".ds-action{font-family:var(--font-sans,\"Manrope Variable\",\"Segoe UI\",sans-serif);display:inline-flex;min-height:2.75rem;align-items:center;justify-content:center;padding:.625rem 1rem;font-size:.875rem;line-height:1.25rem;font-weight:800;border:1px solid transparent;border-radius:.5rem;background:var(--color-forest,#153b2e);color:#fff;transition:background-color .16s ease-out,transform .16s ease-out}.ds-action:enabled{cursor:pointer}.ds-action:enabled:hover{background:var(--forest-hover,#215946)}.ds-action:enabled:active{transform:translateY(1px)}.ds-action:focus-visible{outline:3px solid var(--focus,#206758);outline-offset:3px;}.ds-action:disabled{cursor:not-allowed;border-color:var(--line,#cad7cb);background:#e3ebe0;color:#466356}@media(prefers-reduced-motion:reduce){.ds-action{transition:none}}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined action for details, retries, and copying a code.",
+      "html": "<button type=\"button\" class=\"ds-action\">Copy code</button>",
+      "css": ".ds-action{font-family:var(--font-sans,\"Manrope Variable\",\"Segoe UI\",sans-serif);display:inline-flex;min-height:2.75rem;align-items:center;justify-content:center;padding:.625rem 1rem;font-size:.875rem;line-height:1.25rem;font-weight:800;border:1px solid var(--line,#cad7cb);border-radius:.5rem;background:#fff;color:var(--color-forest,#153b2e);transition:background-color .16s ease-out,transform .16s ease-out}.ds-action:enabled{cursor:pointer}.ds-action:enabled:hover{background:var(--mint,#e4eee1)}.ds-action:enabled:active{transform:translateY(1px)}.ds-action:focus-visible{outline:3px solid var(--focus,#206758);outline-offset:3px;}.ds-action:disabled{cursor:not-allowed;border-color:var(--line,#cad7cb);background:#e3ebe0;color:#466356}@media(prefers-reduced-motion:reduce){.ds-action{transition:none}}"
+    },
+    {
+      "name": "Labeled text input",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "A labeled input for registration and ticket lookup.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-field-email\">Email address</label><input id=\"ds-field-email\" type=\"email\" autocomplete=\"email\" aria-invalid=\"false\"></div>",
+      "css": ".ds-field{font-family:var(--font-sans,\"Manrope Variable\",\"Segoe UI\",sans-serif);display:grid;min-width:0;gap:.375rem;color:var(--color-ink,#162c24)}.ds-field label{font-size:.875rem;line-height:1.25rem;font-weight:800}.ds-field input{font-family:var(--font-sans,\"Manrope Variable\",\"Segoe UI\",sans-serif);box-sizing:border-box;min-height:3rem;width:100%;padding:.5rem .75rem;border:1px solid #9aafa3;border-radius:.5rem;background:#fff;color:var(--color-ink,#162c24);font-size:1rem;line-height:1.5;caret-color:var(--forest-hover,#215946)}.ds-field input[aria-invalid=\"true\"]{border-color:#a0352b}.ds-field input:focus-visible{outline:3px solid var(--focus,#206758);outline-offset:3px;}"
+    },
+    {
+      "name": "Main navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Forest navigation with three visible destinations and a current-page underline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a aria-current=\"page\" href=\"#events\">Events</a><a href=\"#tickets\">Find my ticket</a><a href=\"#check-in\">Staff check-in</a></nav>",
+      "css": ".ds-nav{font-family:var(--font-sans,\"Manrope Variable\",\"Segoe UI\",sans-serif);display:flex;flex-wrap:wrap;align-items:center;column-gap:1rem;padding:.75rem 1.25rem;background:var(--color-forest,#153b2e)}.ds-nav a{display:inline-flex;min-height:2.75rem;align-items:center;color:#e0eee5;font-size:.875rem;line-height:1.25rem;font-weight:700;text-decoration:none}.ds-nav a:hover,.ds-nav a[aria-current=\"page\"]{color:#fff;box-shadow:inset 0 -2px #b7dc9c}.ds-nav a:focus-visible{outline:3px solid #d9edbc;outline-offset:3px}@media(min-width:640px){.ds-nav{column-gap:1.5rem;padding-inline:2rem}}"
+    },
+    {
+      "name": "Ticket status",
+      "kind": "chip",
+      "refersTo": "ticket-status",
+      "description": "The labeled admission state above the ticket’s event title.",
+      "html": "<span class=\"ds-status\">Confirmed</span>",
+      "css": ".ds-status{font-family:var(--font-sans,\"Manrope Variable\",\"Segoe UI\",sans-serif);display:inline-flex;padding:.25rem .75rem;background:var(--color-forest,#153b2e);color:#fff;border-radius:9999px;font-size:.875rem;line-height:1.25rem;font-weight:700}"
+    },
+    {
+      "name": "Event details panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "A bordered white panel for grouped event information.",
+      "html": "<section class=\"ds-panel\"><h2>When and where</h2><div class=\"ds-facts\"><p>Friday, November 27, 2026</p><p><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 7v5l3 2m7-2a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z\"></path></svg><span>6:00 PM – 11:59 PM</span></p><p><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z\"></path></svg><span>Ayala Center Cebu, Function Room 2</span></p></div></section>",
+      "css": ".ds-panel{font-family:var(--font-sans,\"Manrope Variable\",\"Segoe UI\",sans-serif);padding:1.25rem;border:1px solid var(--line,#cad7cb);border-radius:1rem;background:#fff;color:var(--color-ink,#162c24)}.ds-panel h2{margin:0 0 1rem;font-size:1.25rem;line-height:1.25;font-weight:800;letter-spacing:-.025em}.ds-facts{display:grid;gap:.5rem;color:var(--muted,#436157);font-size:.875rem;line-height:1.625}.ds-facts p{display:flex;align-items:flex-start;gap:.5rem;margin:0}.ds-facts svg{flex-shrink:0;margin-top:.125rem}@media(min-width:640px){.ds-panel{padding:1.75rem}.ds-panel h2{font-size:1.65rem}.ds-facts{font-size:1rem}}"
+    },
+    {
+      "name": "Date block",
+      "kind": "custom",
+      "refersTo": "date-block",
+      "description": "Mint date tile with a short month and large tabular day.",
+      "html": "<time class=\"ds-date\" datetime=\"2026-11-27\" aria-label=\"Friday, November 27, 2026\"><span>Nov</span><strong>27</strong></time>",
+      "css": ".ds-date{font-family:var(--font-sans,\"Manrope Variable\",\"Segoe UI\",sans-serif);box-sizing:border-box;display:grid;width:3.5rem;justify-items:center;border-radius:.75rem;background:var(--mint,#e4eee1);color:var(--color-forest,#153b2e);padding:.5rem;font-variant-numeric:tabular-nums}.ds-date span{font-size:.875rem;font-weight:700;line-height:1.25;text-transform:uppercase}.ds-date strong{font-size:1.8rem;font-weight:800;line-height:1;letter-spacing:-.04em}@media(min-width:640px){.ds-date{width:5rem;padding:.75rem 1rem}.ds-date strong{font-size:2.6rem}}"
+    },
+    {
+      "name": "Open availability",
+      "kind": "custom",
+      "refersTo": "availability-open",
+      "description": "Text count and track for remaining seats.",
+      "html": "<div class=\"ds-availability\"><strong>28</strong> of 30 spots left<div aria-hidden=\"true\" class=\"ds-seat-track\"><span></span></div></div>",
+      "css": ".ds-availability{font-family:var(--font-sans,\"Manrope Variable\",\"Segoe UI\",sans-serif);min-width:0;border-radius:.75rem;background:#edf4e7;color:var(--color-forest,#153b2e);padding:.625rem .75rem;font-size:.875rem;line-height:1.25rem;font-weight:700}.ds-availability strong{font-size:1rem;line-height:1.5rem;font-weight:800}.ds-seat-track{margin-top:.375rem;height:.375rem;overflow:hidden;border-radius:9999px;background:#c8dac4}.ds-seat-track span{display:block;width:93.333%;height:100%;border-radius:9999px;background:#3c7855}@media(min-width:640px){.ds-availability{padding-inline:1rem}}"
+    },
+    {
+      "name": "Closed availability",
+      "kind": "custom",
+      "refersTo": "availability-closed",
+      "description": "Amber status for full or ended bookings.",
+      "html": "<div class=\"ds-availability\"><strong>Full</strong><div aria-hidden=\"true\" class=\"ds-seat-track\"></div></div>",
+      "css": ".ds-availability{font-family:var(--font-sans,\"Manrope Variable\",\"Segoe UI\",sans-serif);min-width:0;border-radius:.75rem;background:#f9eacb;color:#664313;padding:.625rem .75rem;font-size:.875rem;line-height:1.25rem;font-weight:700}.ds-availability strong{font-size:1rem;line-height:1.5rem;font-weight:800}.ds-seat-track{margin-top:.375rem;height:.375rem;overflow:hidden;border-radius:9999px;background:#dcc499}@media(min-width:640px){.ds-availability{padding-inline:1rem}}"
+    },
+    {
+      "name": "Check-in notice",
+      "kind": "custom",
+      "refersTo": "notice-warning",
+      "description": "Tinted text notice with an explicit check-in result.",
+      "html": "<div class=\"ds-notice\" role=\"status\"><strong>Already checked in</strong><p>First checked in at 6:32 PM.</p></div>",
+      "css": ".ds-notice{font-family:var(--font-sans,\"Manrope Variable\",\"Segoe UI\",sans-serif);display:grid;gap:.5rem;padding:1rem;border:1px solid #d2b071;border-radius:.75rem;background:#fff1d3;color:#634418;font-size:.875rem;line-height:1.625}.ds-notice strong{font-size:1rem;line-height:1.5rem;font-weight:800}.ds-notice p{margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Venue wayfinding",
+    "overview": "A forest-green header anchors a daylight interface. Event titles, dates, and venues read like a directory. A tinted inset holds availability alongside the next action, so attendees can decide where to go without losing the event context.\n\nWhite panels and fine borders give forms and check-in results a consistent place to land. The ticket uses the same materials, with mint behind the event details and a clear white field for the QR and copyable code.",
+    "keyCharacteristics": [
+      "Forest navigation over pale paper.",
+      "Bold Manrope headings with tabular numerals for calendar days and staff totals.",
+      "Labeled availability and outcomes in softly tinted panels.",
+      "QR and ticket code first on phone screens."
+    ],
+    "rules": [
+      {
+        "name": "The Text Status Rule",
+        "body": "Pair every availability tint and check-in outcome with an explicit text label. Seat counts carry the information in an open availability strip, and the bar reinforces the fraction.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Align calendar day numerals and staff totals with tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Surface Rule",
+        "body": "Establish hierarchy with tonal fills, fine borders, and inset sections. Cards and forms sit flat on the page canvas. The header uses a 2px inset shadow as an underline for the current or hovered link.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use the same forest treatment for primary actions and retain the 44px minimum button height.",
+      "Do keep event time and venue under the event title and place availability beside the detail action.",
+      "Do pair validation and check-in colors with a visible message and preserve keyboard focus outlines.",
+      "Do keep the QR, readable ticket code, and copy action together on white."
+    ],
+    "donts": [
+      "Don't rely on a colored fill or the seat track alone to communicate booking status.",
+      "Don't apply card shadows to the flat, bordered directory and form panels."
+    ]
+  }
+}
